@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusWorld 🌍</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Nunito,sans-serif;
+ color:#29483e;
+ background:linear-gradient(160deg,#e1f4eb,#fff6df);
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:27px;font-weight:900}
+.coins{background:white;padding:10px 17px;border-radius:30px;font-weight:900}
+main{max-width:1000px;margin:auto;padding:20px}
+h1{font-size:clamp(28px,5vw,43px);margin-bottom:5px}
+.subtitle{color:#719087;font-weight:700}
+.city{
+ background:linear-gradient(#a9ded5 0 48%,#bfe4ae 48%);
+ border:7px solid white;
+ border-radius:30px;
+ padding:25px;
+ min-height:420px;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:17px;
+ box-shadow:0 12px 30px #476c5520;
+}
+.room{
+ text-decoration:none;
+ color:#29483e;
+ background:#ffffffed;
+ border-radius:23px;
+ padding:20px 10px;
+ min-height:160px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ box-shadow:0 7px 0 #70977a40;
+ transition:.2s;
+}
+.room:hover{transform:translateY(-6px)}
+.emoji{font-size:55px}
+.room strong{font-size:19px}
+.room small{color:#719087;font-weight:700}
+.panel{
+ display:none;
+ background:white;
+ padding:25px;
+ margin-top:20px;
+ border-radius:25px;
+ box-shadow:0 10px 30px #476c5520;
+ scroll-margin-top:15px;
+}
+.panel:target{display:block}
+body:has(.panel:target) .city{display:none}
+body:has(.panel:target) .intro{display:none}
+.back{
+ display:inline-block;
+ background:#e9f5ed;
+ padding:10px 16px;
+ border-radius:15px;
+ color:#315d4a;
+ text-decoration:none;
+ font-weight:900;
+ margin-bottom:15px;
+}
+button,select,input{
+ font:inherit;
+ border:0;
+ border-radius:13px;
+ padding:12px 16px;
+}
+button{
+ background:#70b596;
+ color:white;
+ font-weight:900;
+ cursor:pointer;
+}
+select,input{background:#edf5ee;color:#29483e}
+.big{font-size:55px;font-weight:900;margin:15px 0}
+.card{background:#f0f7f0;padding:17px;border-radius:18px;margin:15px 0}
+.answers button{display:block;width:100%;margin:9px 0;text-align:left;background:#e9f5ed;color:#29483e}
+.answers button:hover{background:#d4ecdd}
+#feedback{font-weight:900;min-height:25px}
+footer{text-align:center;padding:30px;color:#719087}
+@media(min-width:700px){
+ .city{grid-template-columns:repeat(4,1fr)}
+ .room{min-height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌿 FocusWorld</div>
+ <div class="coins">🪙 <span id="coins">25</span> Coins</div>
+</header>
+
+<main>
+<section class="intro">
+ <h1>Willkommen in FocusWorld! 🌍</h1>
+ <p class="subtitle">Deine Stadt. Deine Musik. Dein Lernabenteuer.</p>
+</section>
+
+<section class="city" id="city">
+ <a class="room" href="#focus">
+  <span class="emoji">🏡</span>
+  <strong>Focus-Haus</strong>
+  <small>Timer & Konzentration</small>
+ </a>
+ <a class="room" href="#academy">
+  <span class="emoji">🏫</span>
+  <strong>Sprach-Akademie</strong>
+  <small>Sprachen lernen</small>
+ </a>
+ <a class="room" href="#music">
+  <span class="emoji">🎧</span>
+  <strong>Musik-Lounge</strong>
+  <small>Dein Soundtrack</small>
+ </a>
+ <a class="room" href="#shop">
+  <span class="emoji">🛍️</span>
+  <strong>Marktplatz</strong>
+  <small>Deko & Belohnungen</small>
+ </a>
+</section>
+
+<section class="panel" id="focus">
+ <a class="back" href="#city">← Zurück zur Stadt</a>
+ <h1>🏡 Focus-Haus</h1>
+ <p>Konzentriere dich auf deine Ziele!</p>
+ <div class="card">
+  Lernzeit in Minuten:
+  <input id="minutes" type="number" value="25" min="1" max="120">
+  <div class="big" id="clock">25:00</div>
+  <button onclick="startTimer()">Start / Pause</button>
+  <button onclick="resetTimer()">Zurücksetzen</button>
+  <p id="timerMessage">Du schaffst das! 🌱</p>
+ </div>
+</section>
+
+<section class="panel" id="academy">
+ <a class="back" href="#city">← Zurück zur Stadt</a>
+ <h1>🏫 Sprach-Akademie</h1>
+ <p>Welche Sprache möchtest du lernen?</p>
+ <div class="card">
+  <select id="language" onchange="changeLesson()">
+   <option value="en">🇬🇧 Englisch</option>
+   <option value="fr">🇫🇷 Französisch</option>
+   <option value="ko">🇰🇷 Koreanisch</option>
+   <option value="ja">🇯🇵 Japanisch</option>
+   <option value="nl">🇳🇱 Niederländisch</option>
+  </select>
+  <h2 id="lessonTitle">Deine erste Lektion</h2>
+  <p id="explanation">Hello bedeutet Hallo.</p>
+  <h3 id="question">Was bedeutet Hello?</h3>
+  <div class="answers" id="answers"></div>
+  <p id="feedback"></p>
+ </div>
+</section>
+
+<section class="panel" id="music">
+ <a class="back" href="#city">← Zurück zur Stadt</a>
+ <h1>🎧 Musik-Lounge</h1>
+ <p>Deine Lieblingsmusik für konzentriertes Lernen.</p>
+ <div class="card">
+  <h2>Spotify</h2>
+  <p>Füge einen Link zu deiner Playlist ein:</p>
+  <input id="spotify" type="url" placeholder="Spotify-Playlist-Link" style="width:100%">
+  <br><br>
+  <button onclick="openSpotify()">Playlist öffnen 🎵</button>
+  <p>Deine Musik, deine Lernwelt!</p>
+ </div>
+</section>
+
+<section class="panel" id="shop">
+ <a class="back" href="#city">← Zurück zur Stadt</a>
+ <h1>🛍️ Marktplatz</h1>
+ <p>Hier kannst du deine verdienten Spiel-Coins ausgeben.</p>
+ <div class="card">
+  🪴 Pflanze – 10 Coins
+  <br><br>
+  <button onclick="buy(10,'Pflanze')">Kaufen</button>
+ </div>
+ <div class="card">
+  🧸 Kuscheltier – 20 Coins
+  <br><br>
+  <button onclick="buy(20,'Kuscheltier')">Kaufen</button>
+ </div>
+ <p id="shopMessage"></p>
+</section>
+</main>
+
+<footer>
+ FocusWorld 🌍 · Lernen wird zum Abenteuer!
+</footer>
+
+<script>
+let coins=25;
+let seconds=1500;
+let timer=null;
+let completed=false;
+
+function updateCoins(){
+ document.getElementById('coins').textContent=coins;
+}
+
+function displayTime(){
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById('clock').textContent=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function startTimer(){
+ if(timer){
+  clearInterval(timer);
+  timer=null;
+  return;
+ }
+ if(seconds<=0) resetTimer();
+ if(!completed && seconds===Number(document.getElementById('minutes').value)*60){
+  completed=false;
+ }
+ timer=setInterval(()=>{
+  seconds--;
+  displayTime();
+  if(seconds<=0){
+   clearInterval(timer);
+   timer=null;
+   if(!completed){
+    coins+=10;
+    completed=true;
+    updateCoins();
+    document.getElementById('timerMessage').textContent='Geschafft! +10 Coins 🎉';
+   }
+  }
+ },1000);
+}
+
+function resetTimer(){
+ clearInterval(timer);
+ timer=null;
+ seconds=Math.max(1,Math.min(120,
+ Number(document.getElementById('minutes').value)||25))*60;
+ completed=false;
+ displayTime();
+ document.getElementById('timerMessage').textContent='Bereit für eine neue Runde!';
+}
+
+const lessons={
+ en:{word:'Hello',meaning:'Hallo',question:'Was bedeutet Hello?',explain:'Auf Englisch sagt man Hello für Hallo.',wrong:'Danke',wrong2:'Tschüss'},
+ fr:{word:'Bonjour',meaning:'Guten Tag',question:'Was bedeutet Bonjour?',explain:'Auf Französisch bedeutet Bonjour Guten Tag.',wrong:'Gute Nacht',wrong2:'Danke'},
+ ko:{word:'안녕하세요',meaning:'Hallo',question:'Was bedeutet 안녕하세요?',explain:'Annyeonghaseyo ist eine höfliche Begrüßung auf Koreanisch.',wrong:'Danke',wrong2:'Tschüss'},
+ ja:{word:'こんにちは',meaning:'Hallo',question:'Was bedeutet こんにちは?',explain:'Konnichiwa ist eine Begrüßung auf Japanisch.',wrong:'Danke',wrong2:'Gute Nacht'},
+ nl:{word:'Goedendag',meaning:'Guten Tag',question:'Was bedeutet Goedendag?',explain:'Goedendag bedeutet Guten Tag auf Niederländisch.',wrong:'Auf Wiedersehen',wrong2:'Bitte'}
+};
+
+let lessonRewarded=false;
+
+function changeLesson(){
+ lessonRewarded=false;
+ let l=lessons[document.getElementById('language').value];
+ document.getElementById('lessonTitle').textContent='Mini-Lektion 1 · Begrüßung';
+ document.getElementById('explanation').textContent=l.explain;
+ document.getElementById('question').textContent=l.question;
+ document.getElementById('feedback').textContent='';
+ let answers=[l.meaning,l.wrong,l.wrong2].sort(()=>Math.random()-.5);
+ let area=document.getElementById('answers');
+ area.innerHTML='';
+ answers.forEach(answer=>{
+  let b=document.createElement('button');
+  b.textContent=answer;
+  b.onclick=()=>{
+   if(answer===l.meaning){
+    document.getElementById('feedback').textContent='Richtig! ⭐';
+    if(!lessonRewarded){
+     coins+=5;
+     lessonRewarded=true;
+     updateCoins();
+     document.getElementById('feedback').textContent+=' +5 Coins!';
+    }
+   }else{
+    document.getElementById('feedback').textContent='Versuche es noch einmal! 🌱';
+   }
+  };
+  area.appendChild(b);
+ });
+}
+function buy(cost,item){
+ if(coins>=cost){
+  coins-=cost;
+  updateCoins();
+  document.getElementById('shopMessage').textContent='Du hast '+item+' gekauft! 🎉';
+ }else{
+  document.getElementById('shopMessage').textContent='Du brauchst noch mehr Coins!';
+ }
+}
+function openSpotify(){
+ let url=document.getElementById('spotify').value.trim();
+ if(/^https:\/\/open\.spotify\.com\//i.test(url)){
+  window.open(url,'_blank','noopener');
+ }else{
+  alert('Bitte gib einen gültigen Spotify-Link ein.');
+ }
+}
+changeLesson();
+displayTime();
+</script>
+</body>
+</html>
